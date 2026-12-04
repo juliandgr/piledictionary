@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAD//BIM SPEC-01 :: Pile Driving Terminology Dictionary</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- TOP COMMAND BAR -->
+  <header class="top-bar">
+    <div class="brand-block">
+      <span class="brand-tag">BIM//CAD-3D</span>
+      <span class="brand-title">PILE DRIVING TERMINOLOGY CUTAWAY MODEL</span>
+    </div>
+    <div class="top-controls">
+      <button class="cmd-btn audit-pill" id="btn-audit-modal" title="Verify 100% Dictionary Coverage Mapping">MAP: 103/103 [100%]</button>
+      <button class="cmd-btn active" id="btn-cutaway">90° CUTAWAY</button>
+      <button class="cmd-btn" id="btn-xray">X-RAY GHOST</button>
+      <button class="cmd-btn active" id="btn-pins">3D PINS</button>
+      <button class="cmd-btn active-cyan" id="btn-vectors">LOAD VECTORS</button>
+      <button class="cmd-btn" id="btn-log-modal">DRIVING LOG</button>
+      <button class="cmd-btn" id="btn-quiz">QUIZ MODE</button>
+      <button class="cmd-btn" id="btn-toggle-sidebar">SIDEBAR ▸</button>
+    </div>
+  </header>
+
+  <!-- SPLIT-SCREEN WORKSPACE (70% 3D VIEWPORT / 30% GLOSSARY SIDEBAR) -->
+  <main class="workspace">
+
+    <!-- LEFT 70% 3D VIEWPORT -->
+    <section class="viewport-pane">
+      <div id="cad-canvas-container"></div>
+      <div id="pins-layer"></div>
+      <div id="hover-tooltip" class="hover-tooltip"></div>
+
+      <!-- TOP-LEFT CONFIGURATION MATRIX -->
+      <aside class="hud-panel config-hud" id="config-hud">
+        <div class="hud-header">
+          <span>SYS // ASSEMBLY CONFIG</span>
+          <button class="hud-header-btn" id="btn-collapse-config">−</button>
+        </div>
+        <div class="config-body">
+          <!-- Hammer Type -->
+          <div class="config-group">
+            <div class="config-label"><span>01 // HAMMER TYPE</span></div>
+            <div class="seg-row">
+              <button class="seg-btn" data-hammer="drop">DROP</button>
+              <button class="seg-btn" data-hammer="single_acting">SINGLE</button>
+              <button class="seg-btn" data-hammer="double_acting">DOUBLE/DIFF</button>
+              <button class="seg-btn active" data-hammer="diesel_open">DIESEL OPEN</button>
+              <button class="seg-btn" data-hammer="diesel_closed">DIESEL CLOSED</button>
+            </div>
+          </div>
+
+          <!-- Diesel Atomization -->
+          <div class="config-group" id="atomization-group">
+            <div class="config-label"><span>01B // DIESEL ATOMIZATION</span></div>
+            <div class="seg-row">
+              <button class="seg-btn active-cyan" data-atom="impact">IMPACT ATOMIZATION</button>
+              <button class="seg-btn" data-atom="injection">INJECTION</button>
+            </div>
+          </div>
+
+          <!-- Leads Type -->
+          <div class="config-group">
+            <div class="config-label"><span>02 // LEADS SYSTEM</span></div>
+            <div class="seg-row">
+              <button class="seg-btn active" data-leads="fixed">FIXED</button>
+              <button class="seg-btn" data-leads="semifixed">SEMIFIXED</button>
+              <button class="seg-btn" data-leads="swinging">SWINGING</button>
+              <button class="seg-btn" data-leads="offshore">OFFSHORE</button>
+            </div>
+          </div>
+
+          <!-- Pile Type -->
+          <div class="config-group">
+            <div class="config-label"><span>03 // PILE SECTION</span></div>
+            <div class="seg-row">
+              <button class="seg-btn active" data-pile="hpile">H-PILE</button>
+              <button class="seg-btn" data-pile="pipe_closed">PIPE (CL)</button>
+              <button class="seg-btn" data-pile="pipe_open">PIPE (OP)</button>
+              <button class="seg-btn" data-pile="timber">TIMBER</button>
+              <button class="seg-btn" data-pile="step_tapered">STEP-TAPER</button>
+            </div>
+          </div>
+
+          <!-- Explode Slider -->
+          <div class="config-group">
+            <div class="config-label">
+              <span>04 // EXPLODED STACK</span>
+              <span class="val" id="val-explode">0%</span>
+            </div>
+            <input type="range" min="0" max="100" value="0" class="brutal-slider" id="slider-explode" />
+          </div>
+
+          <!-- Batter Angle Slider -->
+          <div class="config-group">
+            <div class="config-label">
+              <span>05 // BATTER / RAKER ANGLE</span>
+              <span class="val" id="val-batter">0° PLUMB</span>
+            </div>
+            <input type="range" min="0" max="25" value="0" class="brutal-slider" id="slider-batter" />
+          </div>
+
+          <!-- COR Slider -->
+          <div class="config-group">
+            <div class="config-label">
+              <span>06 // CUSHION COR (0=PLASTIC, 1=ELASTIC)</span>
+              <span class="val" id="val-cor">0.72</span>
+            </div>
+            <input type="range" min="0" max="100" value="72" class="brutal-slider" id="slider-cor" />
+          </div>
+
+          <!-- Toggles -->
+          <div class="config-group" style="border-bottom:none;">
+            <div class="config-label"><span>07 // AUXILIARY STATES</span></div>
+            <div class="toggle-grid">
+              <button class="seg-btn" id="tog-eccentric">ECCENTRIC</button>
+              <button class="seg-btn" id="tog-follower">FOLLOWER</button>
+              <button class="seg-btn" id="tog-testpile">TEST PILE</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- TOP-RIGHT LIVE TELEMETRY HUD -->
+      <aside class="hud-panel telemetry-hud">
+        <div class="hud-header">
+          <span>TELEMETRY // SAXIMETER &amp; LOG</span>
+          <span id="tel-mode-tag" style="color:var(--accent-orange);">DIESEL-OPEN</span>
+        </div>
+        <div class="telemetry-grid">
+          <div class="tel-cell"><div class="tel-k">TIP DEPTH</div><div class="tel-v cyan" id="tel-depth">-13.3 FT</div></div>
+          <div class="tel-cell"><div class="tel-k">BLOW COUNT</div><div class="tel-v orange" id="tel-blows">000</div></div>
+          <div class="tel-cell"><div class="tel-k">FINAL SET</div><div class="tel-v" id="tel-set">0.55 IN</div></div>
+          <div class="tel-cell"><div class="tel-k">BLOWS / FT</div><div class="tel-v" id="tel-blowct">22 / FT</div></div>
+          <div class="tel-cell"><div class="tel-k">IMPACT VEL</div><div class="tel-v amber" id="tel-vel">18.4 FT/S</div></div>
+          <div class="tel-cell"><div class="tel-k">HAMMER ENERGY</div><div class="tel-v" id="tel-energy">32.5 K-FT</div></div>
+          <div class="tel-cell"><div class="tel-k">EFFICIENCY</div><div class="tel-v green" id="tel-eff">84%</div></div>
+          <div class="tel-cell"><div class="tel-k">HAMMER SPEED</div><div class="tel-v" id="tel-bpm">46 BPM</div></div>
+          <div class="tel-cell"><div class="tel-k">INLET / NEEDLE</div><div class="tel-v cyan" id="tel-inlet">14.7 PSI</div></div>
+          <div class="tel-cell"><div class="tel-k">BOUNCE CHMBR</div><div class="tel-v amber" id="tel-bounce">N/A (OPEN)</div></div>
+          <div class="tel-cell"><div class="tel-k">CAPACITY (R)</div><div class="tel-v green" id="tel-capr">120 T</div></div>
+          <div class="tel-cell"><div class="tel-k">ULTIMATE RES</div><div class="tel-v red" id="tel-ult">240 T</div></div>
+        </div>
+        <div class="tel-status-bar" id="tel-status-bar">
+          <span id="tel-status-text">STATUS: READY / NORMAL STANDBY</span>
+        </div>
+      </aside>
+
+      <!-- ACTIVE RECALL QUIZ OVERLAY -->
+      <div class="quiz-overlay" id="quiz-overlay">
+        <div class="quiz-head">
+          <span>ACTIVE RECALL // 3D IDENTIFICATION QUIZ</span>
+          <span id="quiz-streak">STREAK: 0</span>
+        </div>
+        <div class="quiz-body">
+          <div class="quiz-prompt" id="quiz-prompt">LOADING QUESTION...</div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-footer">
+            <span id="quiz-feedback">SELECT THE MATCHING TERM</span>
+            <div style="display:flex;gap:5px;">
+              <button class="hud-header-btn" id="quiz-next-btn">NEXT ▸</button>
+              <button class="hud-header-btn" id="quiz-close-btn">EXIT QUIZ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM PHYSICS & PHENOMENON SIMULATOR DOCK -->
+      <div class="hud-panel sim-dock">
+        <div class="sim-top-row">
+          <button class="sim-action-btn primary" id="btn-sim-blow">▶ SIMULATE BLOW</button>
+          <button class="sim-action-btn" id="btn-continuous">⟳ AUTO DRIVE</button>
+          <button class="sim-action-btn" id="btn-reset-pile">■ RESET PILE</button>
+          <div style="display:flex;align-items:center;padding:0 10px;font-size:10px;color:var(--text-muted);">
+            ORBIT: DRAG | PAN: RIGHT-DRAG | ZOOM: SCROLL | INSPECT: CLICK ANY 3D PART OR PIN
+          </div>
+        </div>
+        <div class="phenomenon-strip">
+          <button class="phenom-btn" data-phenom="atomizationImpact">IMPACT ATOMIZATION</button>
+          <button class="phenom-btn" data-phenom="combustionDelay">COMBUSTION DELAY</button>
+          <button class="phenom-btn" data-phenom="compressionStroke">COMPRESSION STROKE</button>
+          <button class="phenom-btn" data-phenom="fluidPower">FLUID POWER</button>
+          <button class="phenom-btn" data-phenom="preadmission">PREADMISSION</button>
+          <button class="phenom-btn" data-phenom="cylinderLift">CYLINDER LIFT</button>
+          <button class="phenom-btn diag" data-phenom="rebound">REBOUND</button>
+          <button class="phenom-btn diag" data-phenom="bouncing">BOUNCING</button>
+          <button class="phenom-btn diag" data-phenom="rackingHammer">RACKING HAMMER</button>
+          <button class="phenom-btn diag" data-phenom="assemblyDrop">ASSEMBLY DROP</button>
+          <button class="phenom-btn diag" data-phenom="preignition">PREIGNITION</button>
+          <button class="phenom-btn diag" data-phenom="elasticShortening">ELASTIC SHORTENING</button>
+          <button class="phenom-btn diag" data-phenom="refusal">REFUSAL</button>
+          <button class="phenom-btn diag" data-phenom="overdriving">OVERDRIVING</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT 30% STUDY & DICTIONARY SIDEBAR -->
+    <aside class="sidebar-pane" id="sidebar-pane">
+      <div class="sidebar-header">
+        <div class="sidebar-title-row">
+          <span>GLOSSARY // 103 INDEXED TERMS</span>
+          <span id="mastery-text" style="color:var(--accent-green);">0 / 103 MASTERED</span>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="mastery-fill"></div>
+        </div>
+        <div style="display:flex;gap:5px;margin-bottom:6px;">
+          <input type="text" class="search-input" id="dict-search" placeholder="SEARCH TERM, ALIAS, OR DEFINITION..." />
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10px;">
+          <span id="filtered-count" style="color:var(--text-muted);">103 SHOWN</span>
+          <button class="hud-header-btn" id="btn-study-filter">FILTER: ALL</button>
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="filter-tabs"></div>
+
+      <!-- SELECTED TERM DETAIL CARD -->
+      <div class="detail-card" id="detail-card"></div>
+
+      <!-- SCROLLABLE GLOSSARY INDEX -->
+      <div class="glossary-list" id="glossary-list"></div>
+    </aside>
+  </main>
+
+  <!-- DRIVING LOG MODAL -->
+  <div class="modal-backdrop" id="modal-log">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>FIELD INSTRUMENTATION // PILE DRIVING LOG</span>
+        <button class="hud-header-btn" data-close-modal="modal-log">CLOSE [X]</button>
+      </div>
+      <div class="modal-body">
+        <table class="brutal-table">
+          <thead>
+            <tr>
+              <th>TIME</th>
+              <th>SITE LOCATION</th>
+              <th>HAMMER TYPE</th>
+              <th>PENETRATION</th>
+              <th>BLOW #</th>
+              <th>SET / BLOW</th>
+              <th>RESISTANCE</th>
+              <th>REMARKS / RESTRIKE</th>
+            </tr>
+          </thead>
+          <tbody id="driving-log-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 100% DICTIONARY COVERAGE AUDIT MODAL -->
+  <div class="modal-backdrop" id="modal-audit">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>VERIFICATION MATRIX // 103/103 DICTIONARY TERMS &amp; ALIASES MAPPED (100%)</span>
+        <button class="hud-header-btn" data-close-modal="modal-audit">CLOSE [X]</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0;color:var(--text-muted);">
+          Click any row to jump directly to its 3D component, configuration state, or animated driving phenomenon.
+        </p>
+        <table class="brutal-table">
+          <thead>
+            <tr>
+              <th>IDX</th>
+              <th>HEADWORD</th>
+              <th>ALIASES / CROSS-REFS</th>
+              <th>BINDING TYPE</th>
+              <th>3D TARGET</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS (LOCAL VENDORED THREE.JS — WORKS OFFLINE & ON FILE:// OR HTTP://) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="dictionaryData.js"></script>
+  <script src="cadScene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
