@@ -14,7 +14,11 @@
       <span class="brand-tag">BIM//CAD-3D</span>
       <span class="brand-title">PILE DRIVING TERMINOLOGY CUTAWAY MODEL</span>
     </div>
-    <div class="top-controls">
+    <div class="mobile-top-actions">
+      <button class="cmd-btn mobile-menu-btn" id="btn-mobile-menu">☰ TOOLS</button>
+      <button class="cmd-btn mobile-sidebar-btn" id="btn-mobile-sidebar">3D FULL ▾</button>
+    </div>
+    <div class="top-controls" id="top-controls">
       <button class="cmd-btn audit-pill" id="btn-audit-modal" title="Verify 100% Dictionary Coverage Mapping">MAP: 103/103 [100%]</button>
       <button class="cmd-btn active" id="btn-cutaway">90° CUTAWAY</button>
       <button class="cmd-btn" id="btn-xray">X-RAY GHOST</button>
@@ -22,7 +26,7 @@
       <button class="cmd-btn active-cyan" id="btn-vectors">LOAD VECTORS</button>
       <button class="cmd-btn" id="btn-log-modal">DRIVING LOG</button>
       <button class="cmd-btn" id="btn-quiz">QUIZ MODE</button>
-      <button class="cmd-btn" id="btn-toggle-sidebar">SIDEBAR ▸</button>
+      <button class="cmd-btn desktop-only-btn" id="btn-toggle-sidebar">SIDEBAR ▸</button>
     </div>
   </header>
 
@@ -182,9 +186,18 @@
       <!-- BOTTOM PHYSICS & PHENOMENON SIMULATOR DOCK -->
       <div class="hud-panel sim-dock">
         <div class="sim-top-row">
-          <button class="sim-action-btn primary" id="btn-sim-blow">▶ SIMULATE BLOW</button>
-          <button class="sim-action-btn" id="btn-continuous">⟳ AUTO DRIVE</button>
-          <button class="sim-action-btn" id="btn-reset-pile">■ RESET PILE</button>
+          <button class="sim-action-btn primary" id="btn-sim-blow">
+            <span class="txt-full">▶ SIMULATE BLOW</span>
+            <span class="txt-short">▶ BLOW</span>
+          </button>
+          <button class="sim-action-btn" id="btn-continuous">
+            <span class="txt-full">⟳ AUTO DRIVE</span>
+            <span class="txt-short">⟳ DRIVE</span>
+          </button>
+          <button class="sim-action-btn" id="btn-reset-pile">
+            <span class="txt-full">■ RESET PILE</span>
+            <span class="txt-short">■ RESET</span>
+          </button>
           <div class="sim-hint">
             ORBIT: DRAG | PAN: RIGHT-DRAG | ZOOM: SCROLL | INSPECT: CLICK ANY 3D PART OR PIN
           </div>
@@ -210,18 +223,22 @@
 
     <!-- RIGHT 30% STUDY & DICTIONARY SIDEBAR -->
     <aside class="sidebar-pane" id="sidebar-pane">
-      <div class="sidebar-header">
+      <div class="sidebar-top-meta">
         <div class="sidebar-title-row">
-          <span>GLOSSARY // 103 INDEXED TERMS</span>
-          <span id="mastery-text" style="color:var(--accent-green);">0 / 103 MASTERED</span>
+          <span>GLOSSARY // 103 TERMS</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="mastery-text" style="color:var(--accent-green);">0 / 103 MASTERED</span>
+            <button class="hud-header-btn mobile-only-btn" id="btn-toggle-def">DEF ▾</button>
+          </div>
         </div>
         <div class="progress-bar-wrap">
           <div class="progress-bar-fill" id="mastery-fill"></div>
         </div>
-        <div style="display:flex;gap:5px;margin-bottom:6px;">
-          <input type="text" class="search-input" id="dict-search" placeholder="SEARCH TERM, ALIAS, OR DEFINITION..." />
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10px;">
+      </div>
+
+      <div class="sidebar-search-bar">
+        <input type="text" class="search-input" id="dict-search" placeholder="SEARCH TERM, ALIAS, OR DEFINITION..." />
+        <div class="search-meta-row">
           <span id="filtered-count" style="color:var(--text-muted);">103 SHOWN</span>
           <button class="hud-header-btn" id="btn-study-filter">FILTER: ALL</button>
         </div>

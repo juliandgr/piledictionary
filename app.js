@@ -121,7 +121,10 @@
 
     const contBtn = document.getElementById('btn-continuous');
     contBtn.classList.toggle('running', s.continuousDrive);
-    contBtn.textContent = s.continuousDrive ? '❚❚ PAUSE DRIVE' : '⟳ AUTO DRIVE';
+    const fullSpan = contBtn.querySelector('.txt-full');
+    const shortSpan = contBtn.querySelector('.txt-short');
+    if (fullSpan) fullSpan.textContent = s.continuousDrive ? '❚❚ PAUSE DRIVE' : '⟳ AUTO DRIVE';
+    if (shortSpan) shortSpan.textContent = s.continuousDrive ? '❚❚ PAUSE' : '⟳ DRIVE';
   }
 
   function updateTelemetryUI(tel) {
@@ -365,6 +368,7 @@
     if (opts.from3D && sidebarEl.classList.contains('collapsed')) {
       sidebarEl.classList.remove('collapsed');
       document.getElementById('btn-toggle-sidebar').textContent = 'SIDEBAR ▸';
+      document.getElementById('btn-mobile-sidebar').textContent = '3D FULL ▾';
       setTimeout(() => cad._onResize(), 30);
     }
 
@@ -572,6 +576,39 @@
       const collapsed = sidebarEl.classList.contains('collapsed');
       document.getElementById('btn-toggle-sidebar').textContent = collapsed ? '◂ GLOSSARY' : 'SIDEBAR ▸';
       setTimeout(() => cad._onResize(), 30);
+    });
+
+    // Mobile Top Menu & Mobile Glossary Toggle
+    const topControls = document.getElementById('top-controls');
+    const mobileMenuBtn = document.getElementById('btn-mobile-menu');
+    const mobileSidebarBtn = document.getElementById('btn-mobile-sidebar');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const open = !topControls.classList.contains('mobile-menu-open');
+      topControls.classList.toggle('mobile-menu-open', open);
+      mobileMenuBtn.classList.toggle('active', open);
+    });
+
+    topControls.querySelectorAll('.cmd-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          topControls.classList.remove('mobile-menu-open');
+          mobileMenuBtn.classList.remove('active');
+        }
+      });
+    });
+
+    mobileSidebarBtn.addEventListener('click', () => {
+      sidebarEl.classList.toggle('collapsed');
+      const collapsed = sidebarEl.classList.contains('collapsed');
+      mobileSidebarBtn.textContent = collapsed ? 'GLOSSARY ▴' : '3D FULL ▾';
+      setTimeout(() => cad._onResize(), 30);
+    });
+
+    const toggleDefBtn = document.getElementById('btn-toggle-def');
+    toggleDefBtn.addEventListener('click', () => {
+      const hidden = detailCardEl.classList.toggle('mobile-collapsed');
+      toggleDefBtn.textContent = hidden ? 'DEF ▸' : 'DEF ▾';
     });
 
     // Config HUD collapse (or close drawer on mobile)

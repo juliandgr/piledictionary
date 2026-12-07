@@ -20,7 +20,7 @@ class PileDrivingCADScene {
       cor: 0.72,                   // 0..1
       cutaway: true,
       xray: false,
-      showPins: true,
+      showPins: window.innerWidth > 768,
       showVectors: true,
       eccentric: false,
       follower: false,
