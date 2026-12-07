@@ -161,6 +161,7 @@ html, body {
   display: flex;
   width: 100%;
   height: calc(100vh - 44px);
+  height: calc(100dvh - 44px);
   position: relative;
 }
 
@@ -179,6 +180,7 @@ html, body {
   position: absolute;
   inset: 0;
   cursor: grab;
+  touch-action: none;
 }
 
 #cad-canvas-container:active {
@@ -980,4 +982,230 @@ input[type="range"].brutal-slider::-webkit-slider-thumb {
 
 .brutal-table tr:hover td {
   background: var(--bg-hover);
+}
+
+.sim-hint {
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.mobile-hud-bar {
+  display: none;
+}
+
+.mobile-only-btn {
+  display: none;
+}
+
+/* ============================================================================
+   TABLET & MEDIUM SCREENS (769px - 1120px)
+   ============================================================================ */
+@media (max-width: 1120px) {
+  .brand-title {
+    display: none;
+  }
+  .sidebar-pane {
+    width: 340px;
+    min-width: 300px;
+  }
+  .config-hud {
+    width: 268px;
+  }
+  .telemetry-hud {
+    width: 236px;
+  }
+  .sim-hint {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   MOBILE PHONES (iPhone / Android <= 768px)
+   ============================================================================ */
+@media (max-width: 768px) {
+  .top-bar {
+    height: 40px;
+  }
+  .brand-block {
+    padding: 0 8px;
+    border-right: 1px solid var(--border-hard);
+  }
+  .brand-title {
+    display: none;
+  }
+  .cmd-btn {
+    padding: 0 9px;
+    font-size: 10px;
+  }
+
+  .workspace {
+    flex-direction: column;
+    height: calc(100vh - 40px);
+    height: calc(100dvh - 40px);
+  }
+
+  .viewport-pane {
+    flex: 1 1 52%;
+    min-height: 220px;
+    width: 100%;
+  }
+
+  .sidebar-pane {
+    flex: 0 0 48%;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    height: 48%;
+    border-left: none;
+    border-top: 2px solid var(--border-hard);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Mobile HUD Quick-Toggle Bar */
+  .mobile-hud-bar {
+    display: flex;
+    gap: 4px;
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 16;
+  }
+
+  .mobile-hud-btn {
+    background: rgba(14, 17, 22, 0.92);
+    border: 1px solid var(--border-bright);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 8px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .mobile-hud-btn.active {
+    background: var(--accent-orange);
+    border-color: var(--accent-orange);
+    color: #000;
+  }
+
+  .mobile-only-btn {
+    display: inline-block;
+  }
+
+  /* Config & Telemetry HUDs become clean toggleable drawers on mobile */
+  .config-hud,
+  .telemetry-hud {
+    display: none;
+    top: 42px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-height: calc(100% - 118px);
+    overflow-y: auto;
+    z-index: 24;
+  }
+
+  .config-hud.mobile-open,
+  .telemetry-hud.mobile-open {
+    display: block;
+  }
+
+  /* Compact Bottom Simulator Dock on Mobile */
+  .sim-dock {
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    max-width: none;
+  }
+
+  .sim-top-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sim-action-btn {
+    padding: 7px 6px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .sim-action-btn:last-of-type {
+    border-right: none;
+  }
+
+  .phenomenon-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 5px 6px;
+    gap: 4px;
+  }
+
+  .phenom-btn {
+    flex: 0 0 auto;
+    padding: 5px 7px;
+    font-size: 9.5px;
+  }
+
+  /* Quiz Overlay Mobile Fit */
+  .quiz-overlay {
+    top: 42px;
+    width: calc(100% - 16px);
+    max-height: calc(100% - 120px);
+    overflow-y: auto;
+  }
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar Mobile Optimizations */
+  .sidebar-header {
+    padding: 7px 10px;
+  }
+  .search-input {
+    font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+    padding: 6px 8px;
+  }
+  .filter-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-tab {
+    flex: 0 0 auto;
+    padding: 6px 8px;
+  }
+  .detail-card {
+    max-height: 46%;
+    padding: 8px 10px;
+  }
+  .detail-term {
+    font-size: 14px;
+  }
+  .detail-def {
+    font-size: 12px;
+  }
+  .glossary-list {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Modals on Mobile */
+  .modal-backdrop {
+    padding: 8px;
+  }
+  .modal-box {
+    max-width: 100%;
+    max-height: 92dvh;
+  }
+  .modal-body {
+    padding: 8px;
+    overflow-x: auto;
+  }
+  .brutal-table th, .brutal-table td {
+    padding: 5px 6px;
+    font-size: 10px;
+  }
 }

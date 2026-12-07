@@ -409,6 +409,10 @@
     overlay.classList.toggle('visible', quizActive);
 
     if (quizActive) {
+      document.getElementById('config-hud').classList.remove('mobile-open');
+      document.getElementById('telemetry-hud').classList.remove('mobile-open');
+      document.getElementById('mob-btn-config').classList.remove('active');
+      document.getElementById('mob-btn-telemetry').classList.remove('active');
       nextQuizQuestion();
     } else {
       cad.highlightQuizTarget(null);
@@ -570,11 +574,51 @@
       setTimeout(() => cad._onResize(), 30);
     });
 
-    // Config HUD collapse
+    // Config HUD collapse (or close drawer on mobile)
     document.getElementById('btn-collapse-config').addEventListener('click', () => {
       const hud = document.getElementById('config-hud');
+      if (window.innerWidth <= 768) {
+        hud.classList.remove('mobile-open');
+        document.getElementById('mob-btn-config').classList.remove('active');
+        return;
+      }
       hud.classList.toggle('collapsed');
       document.getElementById('btn-collapse-config').textContent = hud.classList.contains('collapsed') ? '+' : '−';
+    });
+
+    // Mobile HUD Quick-Toggle Bar
+    const configHud = document.getElementById('config-hud');
+    const telHud = document.getElementById('telemetry-hud');
+    const mobBtnConfig = document.getElementById('mob-btn-config');
+    const mobBtnTel = document.getElementById('mob-btn-telemetry');
+
+    mobBtnConfig.addEventListener('click', () => {
+      const willOpen = !configHud.classList.contains('mobile-open');
+      configHud.classList.toggle('mobile-open', willOpen);
+      mobBtnConfig.classList.toggle('active', willOpen);
+      if (willOpen) {
+        telHud.classList.remove('mobile-open');
+        mobBtnTel.classList.remove('active');
+      }
+    });
+
+    mobBtnTel.addEventListener('click', () => {
+      const willOpen = !telHud.classList.contains('mobile-open');
+      telHud.classList.toggle('mobile-open', willOpen);
+      mobBtnTel.classList.toggle('active', willOpen);
+      if (willOpen) {
+        configHud.classList.remove('mobile-open');
+        mobBtnConfig.classList.remove('active');
+      }
+    });
+
+    document.getElementById('btn-close-telemetry').addEventListener('click', () => {
+      telHud.classList.remove('mobile-open');
+      mobBtnTel.classList.remove('active');
+    });
+
+    document.getElementById('mob-btn-resetcam').addEventListener('click', () => {
+      cad.resetView();
     });
 
     // Hammer Type

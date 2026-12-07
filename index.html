@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CAD//BIM SPEC-01 :: Pile Driving Terminology Dictionary</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -34,6 +34,13 @@
       <div id="cad-canvas-container"></div>
       <div id="pins-layer"></div>
       <div id="hover-tooltip" class="hover-tooltip"></div>
+
+      <!-- MOBILE HUD QUICK-TOGGLE BAR (HIDDEN ON DESKTOP) -->
+      <div class="mobile-hud-bar" id="mobile-hud-bar">
+        <button class="mobile-hud-btn" id="mob-btn-config">⚙ CONFIG</button>
+        <button class="mobile-hud-btn" id="mob-btn-telemetry">▤ TELEMETRY</button>
+        <button class="mobile-hud-btn" id="mob-btn-resetcam">⌖ RESET VIEW</button>
+      </div>
 
       <!-- TOP-LEFT CONFIGURATION MATRIX -->
       <aside class="hud-panel config-hud" id="config-hud">
@@ -126,10 +133,13 @@
       </aside>
 
       <!-- TOP-RIGHT LIVE TELEMETRY HUD -->
-      <aside class="hud-panel telemetry-hud">
+      <aside class="hud-panel telemetry-hud" id="telemetry-hud">
         <div class="hud-header">
           <span>TELEMETRY // SAXIMETER &amp; LOG</span>
-          <span id="tel-mode-tag" style="color:var(--accent-orange);">DIESEL-OPEN</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="tel-mode-tag" style="color:var(--accent-orange);">DIESEL-OPEN</span>
+            <button class="hud-header-btn mobile-only-btn" id="btn-close-telemetry">×</button>
+          </div>
         </div>
         <div class="telemetry-grid">
           <div class="tel-cell"><div class="tel-k">TIP DEPTH</div><div class="tel-v cyan" id="tel-depth">-13.3 FT</div></div>
@@ -175,7 +185,7 @@
           <button class="sim-action-btn primary" id="btn-sim-blow">▶ SIMULATE BLOW</button>
           <button class="sim-action-btn" id="btn-continuous">⟳ AUTO DRIVE</button>
           <button class="sim-action-btn" id="btn-reset-pile">■ RESET PILE</button>
-          <div style="display:flex;align-items:center;padding:0 10px;font-size:10px;color:var(--text-muted);">
+          <div class="sim-hint">
             ORBIT: DRAG | PAN: RIGHT-DRAG | ZOOM: SCROLL | INSPECT: CLICK ANY 3D PART OR PIN
           </div>
         </div>

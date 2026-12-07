@@ -93,14 +93,23 @@ class PileDrivingCADScene {
     this.scene.background = new THREE.Color(0x0b0d10);
     this.scene.fog = new THREE.Fog(0x0b0d10, 38, 95);
 
-    this.camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 200);
-    this.camera.position.set(13.5, 9.5, 16.5);
+    this.camera = new THREE.PerspectiveCamera(w < 600 ? 48 : 42, w / h, 0.1, 200);
+    if (w < 600) {
+      this.camera.position.set(17.5, 11.5, 21.5);
+    } else {
+      this.camera.position.set(13.5, 9.5, 16.5);
+    }
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     this.renderer.setSize(w, h);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.sortObjects = true;
     this.container.appendChild(this.renderer.domElement);
+
+    if (typeof ResizeObserver !== 'undefined') {
+      this._resizeObserver = new ResizeObserver(() => this._onResize());
+      this._resizeObserver.observe(this.container);
+    }
 
     this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
@@ -851,6 +860,10 @@ class PileDrivingCADScene {
     });
 
     dom.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') {
+        this.tooltipEl.style.display = 'none';
+        return;
+      }
       const rect = dom.getBoundingClientRect();
       this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -877,7 +890,8 @@ class PileDrivingCADScene {
 
     dom.addEventListener('pointerup', (e) => {
       const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
-      if (dist > 6) return; // Dragged orbit, not click
+      const maxDist = e.pointerType === 'touch' ? 12 : 6;
+      if (dist > maxDist) return; // Dragged orbit, not tap/click
       const rect = dom.getBoundingClientRect();
       this.pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       this.pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -1440,10 +1454,21 @@ class PileDrivingCADScene {
     });
   }
 
+  resetView() {
+    const w = this.container.clientWidth || 800;
+    const isNarrow = w < 600;
+    this.cameraAnim = {
+      target: new THREE.Vector3(0, 3.2, 0),
+      pos: isNarrow ? new THREE.Vector3(17.5, 11.5, 21.5) : new THREE.Vector3(13.5, 9.5, 16.5),
+      progress: 0
+    };
+  }
+
   _onResize() {
     const w = this.container.clientWidth;
     const h = this.container.clientHeight;
     if (!w || !h) return;
+    this.camera.fov = w < 600 ? 48 : 42;
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
